@@ -69,3 +69,12 @@ Publish the repository root with GitHub Pages. The `.nojekyll` file keeps the si
 
 - GitHub: [@majahonkebmd](https://github.com/majahonkebmd)
 - LinkedIn: [Dlamini Majahonke Banele](https://www.linkedin.com/in/dlamini-majahonkebanele-180a1a245/)
+- `index.html` — homepage with introduction, project highlights, and contact section
+- `about.html` — about page with background and skills
+- `portfolio.html` — project showcase with links to detail pages
+- `contact.html` — contact page with email and social links
+- `project-one.html`, `project-two.html`, `project-three.html` — dedicated project detail pages
+- `styles/global.css` — shared styling for the site
+- `scripts/main.js` — mobile navigation toggle and footer year update
+- `images/profile-photo.svg` — placeholder profile illustration
+- `_includes/` and `data/` — reserved folders for future enhancements

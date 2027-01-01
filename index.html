@@ -13,6 +13,301 @@
     <link rel="stylesheet" href="styles/tokens.css" />
     <link rel="stylesheet" href="styles/global.css" />
     <link rel="stylesheet" href="styles/pages/index.css" />
+
+    <style>
+      /* =========================================================
+         HOMEPAGE CONTACT SECTION
+         Matches the "Get in touch" layout on contact.html
+         (scoped here so contact.html and global.css stay untouched)
+         ========================================================= */
+            .portfolio-showcase {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 28px;
+        align-items: stretch;
+      }
+
+      .showcase-card {
+        padding: 0;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        min-height: 100%;
+        border-radius: 18px;
+      }
+
+      .project-image-link {
+        display: block;
+        text-decoration: none;
+      }
+
+      .project-image-placeholder {
+        position: relative;
+        aspect-ratio: 16 / 10;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        background: #f4f7f8;
+        color: #0f4c81;
+        border-bottom: 1px solid rgba(15, 76, 129, 0.12);
+      }
+
+      .project-image-placeholder svg {
+        width: 78%;
+        height: 78%;
+        transition: transform 0.3s ease;
+      }
+
+      .project-image-placeholder span {
+        position: absolute;
+        bottom: 14px;
+        left: 16px;
+        padding: 5px 10px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.9);
+        font-size: 0.75rem;
+        font-weight: 600;
+      }
+
+      .project-image-link:hover .project-image-placeholder svg {
+        transform: scale(1.03);
+      }
+
+      .showcase-content {
+        padding: 22px 22px 24px;
+      }
+
+      .project-title-link {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .project-title-link h3 {
+        margin: 9px 0;
+        transition: color 0.2s ease;
+      }
+
+      .project-title-link:hover h3 {
+        color: #0f4c81;
+      }
+
+      .showcase-content p {
+        margin: 0;
+      }
+
+      @media (max-width: 900px) {
+        .portfolio-showcase {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 620px) {
+        .portfolio-showcase {
+          grid-template-columns: 1fr;
+        }
+      }
+      .contact-intro-grid {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 40px;
+        align-items: start;
+      }
+
+      .social-row {
+        display: flex;
+        gap: 128px;
+        margin-top: 28px;
+      }
+
+      .social-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        text-align: center;
+      }
+
+      .social-circle {
+        width: 56px;
+        height: 56px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 999px;
+        border: 1px solid #dfe3e8;
+        background: #ffffff;
+        color: #0f4c81;
+        box-shadow: 0 12px 30px rgba(16, 42, 67, 0.08);
+        transition: transform 0.2s ease, border-color 0.2s ease;
+      }
+
+      .social-item:hover .social-circle {
+        transform: translateY(-3px);
+        border-color: #0f4c81;
+      }
+
+      .social-circle svg {
+        width: 44%;
+        height: 44%;
+      }
+
+      .social-item span {
+        font-size: 0.82rem;
+        color: #486581;
+      }
+
+      .contact-info-list {
+        display: grid;
+        gap: 10px;
+        margin-top: 28px;
+        padding-top: 24px;
+        border-top: 1px solid #dfe3e8;
+      }
+
+      .contact-info-list div {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 0.92rem;
+        color: #486581;
+      }
+
+      .contact-info-list strong {
+        color: #102a43;
+      }
+
+      .contact-portrait {
+        aspect-ratio: 4 / 3;
+        border-radius: 18px;
+        border: 1px solid #dfe3e8;
+        background: #f4f7f8;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #0f4c81;
+        overflow: hidden;
+      }
+
+      .contact-portrait svg {
+        width: 70%;
+        height: 70%;
+      }
+
+      .message-form {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 28px;
+      }
+
+      .form-fields {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      .form-field {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .form-field label {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: #102a43;
+      }
+
+      .form-field input,
+      .form-field textarea {
+        font: inherit;
+        padding: 0.85rem 1rem;
+        border-radius: 0.85rem;
+        border: 1px solid #dfe3e8;
+        background: #ffffff;
+        color: #102a43;
+        resize: vertical;
+      }
+
+      .form-field input:focus,
+      .form-field textarea:focus {
+        outline: 2px solid #0f4c81;
+        outline-offset: 1px;
+      }
+
+      .message-field {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        height: 100%;
+      }
+
+      .message-field textarea {
+        flex: 1;
+        min-height: 220px;
+      }
+
+      .form-submit-row {
+        grid-column: 1 / -1;
+        display: flex;
+        justify-content: center;
+        margin-top: 4px;
+      }
+
+      .form-status {
+        grid-column: 1 / -1;
+        text-align: center;
+        font-size: 0.88rem;
+        color: #486581;
+        min-height: 1.2em;
+      }
+
+      @media (max-width: 900px) {
+        .contact-intro-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .message-form {
+          grid-template-columns: 1fr;
+        }
+
+        .message-field textarea {
+          min-height: 160px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .social-row {
+          gap: 10px;
+        }
+
+        .social-circle {
+          width: 48px;
+          height: 48px;
+        }
+      }
+            /* Justify the introduction paragraphs */
+      /* .hero-content .intro-text {
+        text-align: justify;
+      } */
+      
+
+      /* Image and social links container */
+      .hero-profile {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      /* Social links under the image */
+      .social-row {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 1rem;
+        margin-top: 1.5rem;
+        flex-wrap: wrap;
+      }
+    </style>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
